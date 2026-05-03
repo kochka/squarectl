@@ -1,17 +1,22 @@
-//! Keyboard simulation.
+//! Input simulation (keyboard + mouse).
 //!
 //! Enigo's X11 backend holds a `Display*` and is `!Send`, so a single
 //! [`Enigo`] is owned by a dedicated OS thread. The rest of the app talks
 //! to it through an unbounded `mpsc` channel via [`KeyboardHandle`].
 //!
-//! On Linux/macOS we drive enigo via virtual keys (`Enigo::key`).
+//! Profile tokens received over the channel are dispatched in [`click`]:
+//! mouse tokens (`scroll_up`, `mouse_left`, …) are routed through enigo's
+//! `Mouse` trait via [`crate::mouse`]; everything else is treated as a key.
 //!
-//! On Windows we bypass enigo and call `SendInput` directly with
+//! On Linux/macOS we drive keyboard input via virtual keys (`Enigo::key`).
+//!
+//! On Windows we bypass enigo for keyboard and call `SendInput` directly with
 //! DirectInput Set 1 scancodes, because Rouvy use raw input and
 //! ignore VK-level events. Bypassing enigo is required for extended keys
 //! (arrows, numpad): enigo 0.3 sets `KEYEVENTF_EXTENDEDKEY` correctly but
 //! still passes `0xE0XX` to `wScan`, whereas the Win32 contract wants the
-//! prefix stripped (`wScan = 0xXX`) when the extended flag is set.
+//! prefix stripped (`wScan = 0xXX`) when the extended flag is set. Mouse
+//! events on Windows go through enigo unchanged — no equivalent quirk.
 
 use std::sync::mpsc::{Sender, channel};
 use std::thread;
@@ -137,8 +142,12 @@ impl KeyboardHandle {
 
 #[cfg(not(target_os = "windows"))]
 fn click(enigo: &mut Enigo, name: &str) {
+    if let Some((length, axis)) = crate::mouse::parse_scroll(name) {
+        crate::mouse::scroll(enigo, length, axis);
+        return;
+    }
     let Some(key) = parse_key(name) else {
-        warn!("unknown key '{name}'");
+        warn!("unknown action '{name}'");
         return;
     };
     if let Err(e) = enigo.key(key, Direction::Click) {
@@ -147,9 +156,13 @@ fn click(enigo: &mut Enigo, name: &str) {
 }
 
 #[cfg(target_os = "windows")]
-fn click(_enigo: &mut Enigo, name: &str) {
+fn click(enigo: &mut Enigo, name: &str) {
+    if let Some((length, axis)) = crate::mouse::parse_scroll(name) {
+        crate::mouse::scroll(enigo, length, axis);
+        return;
+    }
     let Some(scancode) = parse_scancode(name) else {
-        warn!("unknown key '{name}'");
+        warn!("unknown action '{name}'");
         return;
     };
     if let Err(e) = send_scancode(scancode) {

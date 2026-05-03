@@ -85,6 +85,8 @@ LeftShift1      = ""           # unmapped
 
 **Available key names:** `up`, `down`, `left`, `right`, `return`, `escape`, `space`, `tab`, `backspace`, single letters (`a`–`z`) and digits (`0`–`9`).
 
+**Mouse wheel:** `scroll_up`, `scroll_down`, `scroll_left`, `scroll_right` (one press scrolls roughly one physical wheel notch).
+
 **SQUARE buttons:** `Up`, `Down`, `Left`, `Right`, `A`, `B`, `Triangle`, `Square`, `Circle`, `X`, `Y`, `Z`, `LeftCampagnolo`, `LeftBrake`, `LeftShift1`, `LeftShift2`, `RightCampagnolo`, `RightBrake`, `RightShift1`, `RightShift2`.
 
 ### Add or edit a profile

@@ -1,6 +1,7 @@
 pub mod ble;
 pub mod commands;
 pub mod keyboard;
+pub mod mouse;
 pub mod parser;
 pub mod profile;
 pub mod watcher;
