@@ -1,6 +1,6 @@
 # squarectl
 
-[![test](https://github.com/kochka/squarectl-dev/actions/workflows/test.yml/badge.svg)](https://github.com/kochka/squarectl-dev/actions/workflows/test.yml)
+[![test](https://github.com/kochka/squarectl/actions/workflows/test.yml/badge.svg)](https://github.com/kochka/squarectl-dev/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6e7781.svg)](https://opensource.org/licenses/MIT)
 
 Use your **Elite SQUARE** cycling controller with indoor cycling apps that don't support it natively: Rouvy, Zwift, MyWhoosh, and any other app that takes keyboard input.
