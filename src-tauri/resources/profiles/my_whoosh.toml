@@ -1,0 +1,35 @@
+# Empty string = unmapped. Use `["k1", "k2"]` for a toggle that alternates
+# between two keys on each press.
+
+[profile]
+name = "MyWhoosh"
+description = "Default mapping for MyWhoosh"
+
+[buttons]
+# D-pad
+Up              = "up"
+Down            = "down"
+Left            = "left"
+Right           = "right"
+
+# Face buttons
+A               = "return"
+B               = "escape"
+Triangle        = "space"
+Square          = ""
+Circle          = ""
+X               = ""
+Y               = ""
+Z               = ""
+
+# Left shifter / brake
+LeftCampagnolo  = "left"
+LeftBrake       = ""
+LeftShift1      = ""
+LeftShift2      = ""
+
+# Right shifter / brake
+RightCampagnolo = "right"
+RightBrake      = ""
+RightShift1     = ""
+RightShift2     = ""

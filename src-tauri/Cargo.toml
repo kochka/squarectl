@@ -1,0 +1,38 @@
+[package]
+name = "squarectl"
+version = "0.1.0"
+description = "Use the Elite SQUARE cycling controller with apps that don't support it natively."
+authors = ["Kochka"]
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/kochka/squarectl-dev"
+
+[lib]
+name = "squarectl_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+btleplug = "0.11"
+enigo = "0.3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+toml = "0.8"
+futures = "0.3"
+uuid = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+thiserror = "1"
+notify = "6"
+notify-debouncer-mini = "0.4"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.61", features = ["Win32_UI_Input_KeyboardAndMouse"] }
+
+[dev-dependencies]
+tempfile = "3"
