@@ -1,6 +1,6 @@
 [package]
 name = "squarectl"
-version = "0.1.0"
+version = "0.2.0"
 description = "Use the Elite SQUARE cycling controller with apps that don't support it natively."
 authors = ["Kochka"]
 edition = "2024"
