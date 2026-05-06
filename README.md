@@ -18,17 +18,33 @@ The Elite SQUARE talks Bluetooth, but most indoor cycling apps don't pair with i
 ## Requirements
 
 - An Elite SQUARE controller
-- Windows 10 or 11 (WebView2 runtime : preinstalled on Win11, auto-installed by the installer on Win10)
+- Windows 10 or 11 (WebView2 runtime: preinstalled on Win11, auto-installed by the installer on Win10), **or** macOS 11+ on Apple Silicon
 - Bluetooth
 - A cycling app you already use
 
-> macOS and Linux are supported by the codebase but not packaged as releases yet. See [Build from source](#build-from-source).
+> Linux is supported by the codebase but not packaged as a release yet. See [Build from source](#build-from-source).
 
 ## Install
+
+### Windows
 
 Grab the latest `.exe` installer from the [Releases](../../releases) page and run it.
 
 > **Windows SmartScreen warning:** the installer is not code-signed (signing certificates aren't free, and squarectl is a side project). On first launch you'll see a blue *"Windows protected your PC"* screen. Click **More info** → **Run anyway**. You only need to do this once.
+
+### macOS (Apple Silicon)
+
+Grab the latest `.dmg` from the [Releases](../../releases) page, open it, and drag **squarectl** into the Applications folder.
+
+> **macOS Gatekeeper warning:** the app isn't code-signed (an Apple Developer account is required, and squarectl is a side project). On first launch macOS will show *"squarectl is damaged and can't be opened"* — this message is misleading, the app is fine. Open **Terminal** and run:
+>
+> ```sh
+> xattr -cr /Applications/squarectl.app
+> ```
+>
+> Then double-click the app. You only need to do this once.
+
+The first time squarectl runs, macOS will ask for **Bluetooth** permission (to talk to the SQUARE) and **Accessibility** permission (to simulate keystrokes). Both are required.
 
 ## Usage
 
@@ -44,10 +60,10 @@ Grab the latest `.exe` installer from the [Releases](../../releases) page and ru
 
 Each profile is a small TOML file mapping SQUARE buttons to keys. Three are bundled out of the box (Rouvy, Zwift, MyWhoosh) and you can drop in your own.
 
-**Where they live (Windows):**
-```
-%APPDATA%\org.kochka.squarectl\profiles\
-```
+**Where they live:**
+
+- **Windows:** `%APPDATA%\org.kochka.squarectl\profiles\`
+- **macOS:** `~/Library/Application Support/org.kochka.squarectl/profiles/`
 
 **What a profile looks like:**
 
@@ -97,7 +113,7 @@ LeftShift1      = ""           # unmapped
 
 ## Build from source
 
-Only needed if you're on macOS or Linux, or want to tweak the code. Requires [Rust](https://rustup.rs/), [Node.js](https://nodejs.org/) and [pnpm](https://pnpm.io/).
+Only needed if you're on Linux or want to tweak the code. Requires [Rust](https://rustup.rs/), [Node.js](https://nodejs.org/) and [pnpm](https://pnpm.io/).
 
 ```sh
 pnpm install
@@ -105,8 +121,6 @@ pnpm tauri build
 ```
 
 The bundled app lands in `src-tauri/target/release/bundle/`.
-
-On **macOS**, squarectl needs *Accessibility* permission (to simulate keystrokes) and *Bluetooth* permission the first time it runs. Both are prompted by the OS.
 
 ## License
 
